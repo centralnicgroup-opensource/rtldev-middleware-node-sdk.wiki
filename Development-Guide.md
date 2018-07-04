@@ -54,4 +54,4 @@ Changelog will be updated within the release process.
 
 ## Generate SDK Documentation
 
-[SDK Documentation](https://github.com/hexonet/go-sdk/wiki/SDK-Documentation) will be updated within the release process.
+[SDK Documentation](https://github.com/hexonet/node-sdk/wiki/SDK-Documentation) will be updated within the release process.
