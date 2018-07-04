@@ -1,6 +1,6 @@
 [![HEXONET](https://hexonet.support/file.php/2238DCRNHQXJTTDTMZP0/5a79e2d39d3a9_hexonet.png)](https://www.hexonet.net)
 
-## GO/GOLANG SDK
+## nodejs SDK
 * [Development Guide](https://github.com/hexonet/node-sdk/wiki/Development-Guide)
 * [Usage Guide](https://github.com/hexonet/node-sdk/blob/master/README.md)
 * [SDK Documentation](https://godoc.org/github.com/hexonet/go-sdk)
