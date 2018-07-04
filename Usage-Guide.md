@@ -1,0 +1,1 @@
+All you need can be found in our [README.md](https://github.com/hexonet/node-sdk/blob/master/README.md).
