@@ -1,28 +1,19 @@
-Please read our [Contributing guide lines](https://github.com/hexonet/go-sdk/blob/master/CONTRIBUTING.md) first.
+Please read our [Contributing guide lines](https://github.com/hexonet/node-sdk/blob/master/CONTRIBUTING.md) first.
 
 ## Requirements
 
-* Installed [GO/GOLANG](https://golang.org/doc/install). Restart your machine after installing GO.
-* Installed nodejs/npm and globally installed module `auto-changelog`. We suggest to use [nvm](https://github.com/creationix/nvm). This is only required in case you plan to generate an updated changelog version.
+* Installed nodejs/npm and globally installed module `auto-changelog`. We suggest to use [nvm](https://github.com/creationix/nvm). This module is only required in case you plan to generate an updated changelog version.
 
-We suggest to use [Visual Studio Code](https://code.visualstudio.com/) with installed plugins for GO/GOLANG Development described [here](https://code.visualstudio.com/docs/languages/go). VS Studio Code will ask you to install some plugins when you start developing e.g.: gopkgs, goreturns, gocode. Just confirm!
+We suggest to use [Visual Studio Code](https://code.visualstudio.com/) with installed plugins for javascript Development described [here](https://code.visualstudio.com/docs/languages/javascript).
 If you prefer any other IDE / Editor, it is fine.
 
 ## Run Tests and Source Code Validation
 
-By running:
-```bash
-./scripts/test-go.sh
-./scripts/validate-go.sh
-```
-
-## Clone your fork
-
-Clone the git repository into your standard go folder structure by  `go get github.com/<username>/go-sdk`.
+By running `npm test`.
 
 ## Pull Request (PR) Procedure
 * fork our project and create a new branch.
-* [clone](https://github.com/hexonet/go-sdk/wiki/Development-Guide#clone-your-fork) it and check this branch out
+* clone it and check this branch out
 * apply your desired changes / extensions
 * [run tests and source code validation](https://github.com/hexonet/go-sdk/wiki/Development-Guide#run-tests-and-source-code-validation)
 * commit and push it to remote
@@ -42,27 +33,22 @@ We use [SemVer](http://semver.org/) for versioning. For the versions available, 
 ## Releasing
 
 Merge the desired changes in case tests and code validation succeed.
-Then create a new tag version by
+Make sure you're logged in via npm. Then release a new version by
 
 ```bash
-git tag -a v1.2.3 master
-# please replace the semver version accordingly
+npm version (major|minor|patch)
+# use major for breaking release changes
+# use minor for new / reviewed features and functionality
+# use patch for bugfix releases
 
-git push --tags
-# push the tags to remote
+npm publish
 ```
 
-Create a new release out of that new tag and provide release details about the changes applied in the [git interface](https://github.com/hexonet/go-sdk/releases). In case of breaking changes, describe what has changed and how to migrate.
+Provide release details about the changes applied in the [git interface](https://github.com/hexonet/go-sdk/releases). In case of breaking changes, describe what has changed and how to migrate.
 
 ## Update Changelog
 
-After having changes merged and released, run 
-
-```bash
-./scripts/changelog.sh
-```
-
-Commit and push the changes. 
+Changelog will be updated within the release process.
 
 ## Generate SDK Documentation
 
