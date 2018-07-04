@@ -11,7 +11,7 @@ If you prefer any other IDE / Editor, it is fine.
 
 By running `npm test`.
 Source Code validation is up to now covered through the IDE itself using plugins for linting and beautifying.
-See [.jsbeautifyrc](https://github.com/node-sdk/blob/master/.jsbeautifyrc) and [.jshintrc](https://github.com/hexonet/node-skd/blob/master/.jshintrc).
+See [.jsbeautifyrc](https://github.com/hexonet/node-sdk/blob/master/.jsbeautifyrc) and [.jshintrc](https://github.com/hexonet/node-sdk/blob/master/.jshintrc).
 
 ## Pull Request (PR) Procedure
 * fork our project and create a new branch.
