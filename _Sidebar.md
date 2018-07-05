@@ -10,5 +10,5 @@
 ### Contact Us
 * [Slack](https://hexonet-sdk.slack.com/messages/CBFDZ6G3W)
 * [Stack Overflow](https://stackoverflow.com/questions/tagged/node-sdk)
-* [Listed Developers](https://github.com/hexonet/node-sdk#readme)
+* [Listed Developers](https://github.com/hexonet/node-sdk/blob/master/README.md#authors)
 * [Support Team](https://hexonet.support)
