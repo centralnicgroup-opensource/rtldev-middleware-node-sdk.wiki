@@ -2,7 +2,7 @@ If you have questions concerning our SDK, feel free to get in touch with us thro
 
 * [Slack](https://hexonet-sdk.slack.com/messages/CBFDZ6G3W)
 * [Stack Overflow](https://stackoverflow.com/questions/tagged/node-sdk)
-* The listed developers in the project [README](https://github.com/hexonet/node-sdk#readme)
+* The listed developers in the project [README](https://github.com/hexonet/node-sdk/blob/master/README.md#authors)
 * our Support, [see](https://hexonet.support)
 
 Please file Bugs / Issues / Problems as [new github issue](https://github.com/hexonet/go-sdk/issues/new) to us.
