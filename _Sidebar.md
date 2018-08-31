@@ -6,6 +6,7 @@
 * [SDK Documentation](http://rawgit.com/hexonet/node-sdk/master/docs/index.html)
 * [HEXONET API Documentation](https://github.com/hexonet/hexonet-api-documentation/tree/master/API)
 * [Release Notes](https://github.com/hexonet/node-sdk/wiki/Release-Notes)
+* [Migration Guide](https://github.com/hexonet/node-sdk/wiki/Migration-Guide)
 
 ### Contact Us
 * [Slack](https://hexonet-sdk.slack.com/messages/CBFDZ6G3W)
