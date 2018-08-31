@@ -155,7 +155,7 @@ apiclient.request(command, socketcfg, callbackSuccess, callbackError, "hash");
 const r = await apiclient.request(command);
 console.dir(r.getPlain()); // for plain API response
 console.dir(r.getHash());  // for hash format
-console.dir(r.getListHash()); // for list
+console.dir(r.getListHash()); // for list format
 ```
 
 
