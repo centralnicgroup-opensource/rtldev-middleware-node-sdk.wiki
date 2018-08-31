@@ -191,10 +191,29 @@ console.dir(r.getPlain()); // for plain API response
 console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
-#### Replaced Methods
+#### Replaced / Renamed Methods
 
-We do not provide a migration guide for this as the old method was thought for internal use only:
-* Client.command_encode -> APIClient's public method encodeData
+We do not provide a migration guide for this as the old method was thought for internal use only or just because the method has just to be renamed in source code:
+* Client.command_encode -> encodeData @ APIClient
+* Response.parse -> ResponseParser.parse
+* Response.serialize -> ResponseParser.serialize
+* Response.getTemplates -> getTemplates @ ResponseTemplateManager.getInstance()
+* Response.getTemplate ->  getTemplate @ ResponseTemplateManager.getInstance() 
+* Response.isTemplateMatch -> matchHash @ ResponseTemplateManager.getInstance(); see also `matchPlain` method for comparing a plain response with an response template.
+* nextpage @ Response -> nextPage @ Response
+* previouspage @ Response -> previousPage @ Response
+* hasNext @ Response -> hasNextPage @ Response
+* hasPrevious @ Response -> hasPreviousPage @ Response
+* current @ Response -> currentPage @ Response
+* getColumn @ Response -> getColumnSet().getColumn @ Response
+* getColumnIndex @ Response -> getColumnSet().getColumn(key).getDataByIndex @ Response
+* as_string @ Response -> getPlain @ Response
+* as_hash @ Response -> getHash @ Response
+* as_list @ Response -> getListHash @ Response
+* is_success @ Response -> isSuccess @ Response
+* is_tmp_error @ Response -> isTmpError @ Response
+* is_error @ Response -> isError @ Response
+* columns @ Response -> getColumnSet().getColumnKeys @ Response; note we do no longer filter for pagerRegexp!
 
 ### Replaced Modules
 
@@ -218,12 +237,17 @@ const rtm = require("@hexonet/ispapi-apiconnector").ResponseTemplateManager.getI
 const tpl404 = rtm.getTemplate("404").getPlain();
 ```
 
-### Removed Methods
+### Removed Methods / Attributes
 
 We removed the below methods as they are superfluous when using the new release:
 * Client.setMaxListeners (we no longer inherit from EventEmitter)
 * Client.getDefaultOptions (in favor of [`request`](https://www.npmjs.com/package/request))
 * Client.prototype.createConnection (in favor of [`request`](https://www.npmjs.com/package/request))
+* Response.pagerRegexp (we no longer filter for it)
+* Response.prototype.useColumns (we no longer filter for it)
+* Response.prototype.get (consider .getHash() for a rewrite)
+* Response.prototype.properties (consider .getHash() for a rewrite)
+* Response.prototype.applyCustomChanges (please inherit from our Response class or build a wrapper class instead)
 
 ### Renamed Modules
 
