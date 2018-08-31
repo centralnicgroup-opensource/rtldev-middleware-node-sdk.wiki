@@ -1,6 +1,8 @@
 ## 4.4.0 to 5.0.0
 
-### Client instantiation
+### Client Module
+
+#### Instantiation
 
 ```javascript
 var apiconnector = require('@hexonet/ispapi-apiconnector');
@@ -12,9 +14,9 @@ to
 const apiclient = new require('@hexonet/ispapi-apiconnector')();
 ```
 
-### API Communication (session-based)
+#### API Communication (session-based)
 
-#### login
+##### login
 ```javascript
 const socketparameters = {
   entity: "1234", //OT&E system, use "54cd" for LIVE system
@@ -60,7 +62,33 @@ const r = await apiclient.login("<otp code>");
 
 You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
 
-#### logout
+##### request
+```javascript
+// NOTE: socketcfg provided by the login method callback
+var callbackSuccess = function(r) {
+    //your logic
+};
+var callbackError = function(r) {
+    //your logic
+};
+
+apiclient.request({
+    COMMAND: "StatusUser"
+}, socketcfg, callbackSuccess, callbackError);
+```
+
+to
+
+```javascript
+const r = apiclient.request({
+    COMMAND: "StatusUser"
+})
+// your logic here. success case and error case logic covered
+// in that single request and returned as Response object
+// accordingly
+```
+
+##### logout
 
 ```javascript
 apiclient.logout(socketcfg, function(r) {
