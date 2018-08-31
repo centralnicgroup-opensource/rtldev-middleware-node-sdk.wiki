@@ -159,12 +159,13 @@ console.dir(r.getListHash()); // for list format
 ```
 
 ### Removed Methods
-* setMaxListeners
+
+* Client.setMaxListeners
 
 ### Renamed Modules
 
-`Client` module is now named `APIClient`.
+* `Client` module is now named `APIClient`.
 
 ### Removed Modules
-* Request Module (now covered by module `APIClient`, lot things changed in favor of module `request`)
-* Removed HashResponse and ListResponse Module (now covered by module `Response`)
+
+* Request Module (now covered by module `APIClient`, lot things changed in favor of module [`request`](https://www.npmjs.com/package/request))
