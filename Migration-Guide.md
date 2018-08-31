@@ -158,10 +158,12 @@ console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
 
-
-
 ### Removed Methods
 * setMaxListeners
+
+### Renamed Modules
+
+`Client` module is now named `APIClient`.
 
 ### Removed Modules
 * Request Module (now covered by module `APIClient`, lot things changed in favor of module `request`)
