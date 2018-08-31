@@ -142,6 +142,7 @@ apiclient.setRemoteIPAddress("1.2.3.4:80")
 const r = await apiclient.request({
   COMMAND: "StatusAccount"
 });
+// your logic here
 ```
 
 ### Removed Methods
