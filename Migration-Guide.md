@@ -145,6 +145,21 @@ const r = await apiclient.request({
 // your logic here
 ```
 
+#### request w/ specific response type
+```javascript
+apiclient.request(command, socketcfg, callbackSuccess, callbackError, "list");
+apiclient.request(command, socketcfg, callbackSuccess, callbackError, "hash");
+```
+
+```javascript
+const r = await apiclient.request(command);
+console.dir(r.getPlain()); // for plain API response
+console.dir(r.getHash());  // for hash format
+console.dir(r.getListHash()); // for list
+```
+
+
+
 ### Removed Methods
 * setMaxListeners
 
