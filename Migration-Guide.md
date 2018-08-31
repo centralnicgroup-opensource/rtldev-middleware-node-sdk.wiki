@@ -206,7 +206,7 @@ Just in case someone is using this against my expectations:
 
 ```javascript
 var defaultresponses = require("@hexonet/ispapi-apiconnector").Response.responses;
-var tpl404 = defaultresponses.404;
+var tpl404 = defaultresponses["404"];
 //or any other template than 404
 ```
 
