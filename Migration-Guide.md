@@ -192,14 +192,37 @@ console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
 #### Replaced Methods
-We do not provide a migration guide for this as the old method was thought for internal use only:
-* Client.command_encode -> APIClient.encodeData
 
+We do not provide a migration guide for this as the old method was thought for internal use only:
+* Client.command_encode -> APIClient's public method encodeData
+
+### Replaced Modules
+
+We replaced the following Modules, migration steps added:
+
+#### defaultresponses.js
+
+Just in case someone is using this against my expectations:
+
+```javascript
+var defaultresponses = require('@hexonet/ispapi-apiconnector').Response.responses;
+var tpl404 = defaultresponses.404;
+```
+
+to
+
+```javascript
+//singleton class
+const rtm = require('@hexonet/ispapi-apiconnector).ResponseTemplateManager.getInstance();
+const tpl404 = rtm.getTemplate("404").getPlain();
+```
 
 ### Removed Methods
+
 We removed the below methods as they are superfluous when using the new release:
-* Client.setMaxListeners
+* Client.setMaxListeners (we no longer inherit from EventEmitter)
 * Client.getDefaultOptions (in favor of [`request`](https://www.npmjs.com/package/request))
+* Client.prototype.createConnection (in favor of [`request`](https://www.npmjs.com/package/request))
 
 ### Renamed Modules
 
@@ -207,4 +230,5 @@ We removed the below methods as they are superfluous when using the new release:
 
 ### Removed Modules
 
+* We no longer inherit from EventEmitter anywhere!
 * Request Module (now covered by module `APIClient`, in favor of [`request`](https://www.npmjs.com/package/request))
