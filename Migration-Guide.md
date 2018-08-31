@@ -205,15 +205,16 @@ We replaced the following Modules, migration steps added:
 Just in case someone is using this against my expectations:
 
 ```javascript
-var defaultresponses = require('@hexonet/ispapi-apiconnector').Response.responses;
+var defaultresponses = require("@hexonet/ispapi-apiconnector").Response.responses;
 var tpl404 = defaultresponses.404;
+//or any other template than 404
 ```
 
 to
 
 ```javascript
 //singleton class
-const rtm = require('@hexonet/ispapi-apiconnector).ResponseTemplateManager.getInstance();
+const rtm = require("@hexonet/ispapi-apiconnector").ResponseTemplateManager.getInstance();
 const tpl404 = rtm.getTemplate("404").getPlain();
 ```
 
