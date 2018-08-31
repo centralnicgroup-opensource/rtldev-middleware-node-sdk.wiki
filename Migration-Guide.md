@@ -32,18 +32,28 @@ apiclient.login(socketparameters, function(r, socketcfg) {
 to
 
 ```javascript
-apiclient.useOTESystem(); // for entity "1234" otherwise LIVE System will be used by DEFAULT
-//or apiclient.useLIVESystem(); // for entity "54cd"/LIVE System
+// replacement for the entity property
+// for "1234"/OTE system
+apiclient.useOTESystem();
+// for "54cd"/LIVE system - BY DEFAULT ACTIVE!!!
+apiclient.useLIVESystem();
 
+//replacement for the login and pw properties
 apiclient.setCredentials("test.user", "test.passw0rd");
-// or apiclient.setRoleCredentials("test.user", "<role user password>", "<role user id>")
+//when using a role user (directly available under user `uid`)
+apiclient.setRoleCredentials("<uid>", "<role user password>", "<role user id>")
 
-// apiclient.setUserView("subuser_uid"); // for the user property
+// replacement for the user property
+// apiclient.setUserView("subuser_uid");
 
-// apiclient.setRemoteIPAddress("1.2.3.4"); // to set your outgoing ip address (use in case of active ip filter setting)
+// replacement for the remoteaddr property
+// apiclient.setRemoteIPAddress("1.2.3.4");
 
+// perform login (+create a api session)
 const r = await apiclient.login();
-// or const r = await apiclient.login("<otp code>"); // in case you have 2FA activated
+// perform the above but consider given OTP code
+// use this in case you have 2FA activated
+const r = await apiclient.login("<otp code>");
 ```
 
 You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
