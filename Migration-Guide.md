@@ -56,14 +56,48 @@ const r = await apiclient.login();
 // perform the above but consider given OTP code
 // use this in case you have 2FA activated
 const r = await apiclient.login("<otp code>");
-// check use of method loginExtended to provide futher
-// parameters to command `StartSession`:
-// e.g. const r = await apiclient.loginExtended({ TIMEOUT: 60 }, "<otp code>");
-
 // your logic here
 ```
 
 You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
+
+##### specifying another API URL endpoint
+
+```javascript
+// check definition of `socketparameters` in previous example
+apiclient.login(socketparameters, function(r, socketcfg) {
+  // your logic
+}, "https://anotherapi.com/mypath");
+```
+
+to
+
+```
+// check definition of `socketparameters` in previous example
+apiclient.setURL("https://anotherapi.com/mypath");
+const r = await apiclient.login();// or .request(...)
+// your logic here
+```
+
+##### specifying further parameters to StartSession
+
+```javascript
+// check definition of `socketparameters` in previous example
+apiclient.login(socketparameters, function(r, socketcfg) {
+  // your logic
+}, "https://coreapi.1api.net/call/call.cgi", {
+    TIMEOUT: 60
+});
+```
+
+to
+
+```javascript
+// check replacements for `socketparameters` in previous examples
+// providing otp code -> optional, use it for 2FA
+const r = await apiclient.loginExtended({ TIMEOUT: 60 }, "<otp code>");
+// your logic here
+```
 
 ##### request
 ```javascript
@@ -157,10 +191,15 @@ console.dir(r.getPlain()); // for plain API response
 console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
+#### Replaced Methods
+We do not provide a migration guide for this as the old method was thought for internal use only:
+* Client.command_encode -> APIClient.encodeData
+
 
 ### Removed Methods
-
+We removed the below methods as they are superfluous when using the new release:
 * Client.setMaxListeners
+* Client.getDefaultOptions (in favor of [`request`](https://www.npmjs.com/package/request))
 
 ### Renamed Modules
 
@@ -168,4 +207,4 @@ console.dir(r.getListHash()); // for list format
 
 ### Removed Modules
 
-* Request Module (now covered by module `APIClient`, lot things changed in favor of module [`request`](https://www.npmjs.com/package/request))
+* Request Module (now covered by module `APIClient`, in favor of [`request`](https://www.npmjs.com/package/request))
