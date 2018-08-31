@@ -12,7 +12,7 @@ to
 const apiclient = new require('@hexonet/ispapi-apiconnector')();
 ```
 
-### Client request (session-based)
+### API Communication (session-based)
 
 #### login
 ```javascript
@@ -54,10 +54,26 @@ const r = await apiclient.login();
 // perform the above but consider given OTP code
 // use this in case you have 2FA activated
 const r = await apiclient.login("<otp code>");
+
+// your logic here
 ```
 
 You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
 
+#### logout
+
+```javascript
+apiclient.logout(socketcfg, function(r) {
+    //your logic
+});
+```
+
+to
+
+```javascript
+const r = await apiclient.logout();
+// your logic here
+```
 
 ### Removed Methods
 * setMaxListeners
