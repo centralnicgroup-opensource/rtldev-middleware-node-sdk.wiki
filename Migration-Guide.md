@@ -56,6 +56,9 @@ const r = await apiclient.login();
 // perform the above but consider given OTP code
 // use this in case you have 2FA activated
 const r = await apiclient.login("<otp code>");
+// check use of method loginExtended to provide futher
+// parameters to command `StartSession`:
+// e.g. const r = await apiclient.loginExtended({ TIMEOUT: 60 }, "<otp code>");
 
 // your logic here
 ```
@@ -101,6 +104,44 @@ to
 ```javascript
 const r = await apiclient.logout();
 // your logic here
+```
+
+#### API Communication (sessionless)
+
+```javascript
+var socketparameters =  {
+    params: {
+      entity: '1234',
+      remoteaddr: '1.2.3.4:80',
+      login: 'test.user',
+      pw: 'test.passw0rd'
+    }
+  };
+ 
+var callbackSuccess = function(r) {
+    // your logic
+};
+var callbackError = function(r) {
+    // your logic
+};
+ 
+apiclient.request({
+  COMMAND: "StatusAccount"
+}, socketparameters, cb, cb);
+```
+
+to
+
+```javascript
+// covering the previous example code
+// read the session-based section for details about
+// all socket parameter replacements
+apiclient.setCredentials("test.user", "test.passw0rd");
+apiclient.useOTESystem();
+apiclient.setRemoteIPAddress("1.2.3.4:80")
+const r = await apiclient.request({
+  COMMAND: "StatusAccount"
+});
 ```
 
 ### Removed Methods
