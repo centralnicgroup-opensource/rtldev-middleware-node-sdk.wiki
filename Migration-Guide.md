@@ -86,6 +86,8 @@ const r = await apiclient.login();// or .request(...)
 
 ##### specifying further parameters to StartSession
 
+Possible parameters are documented [here](https://github.com/hexonet/hexonet-api-documentation/blob/master/API/USER/SESSION/STARTSESSION.md)
+
 ```javascript
 // check definition of `socketparameters` in previous example
 apiclient.login(socketparameters, function(r, socketcfg) {
