@@ -49,7 +49,7 @@ apiclient.setRoleCredentials("<uid>", "<role user id>", "<role user password>")
 // apiclient.setUserView("subuser_uid");
 
 // replacement for the remoteaddr property
-// apiclient.setRemoteIPAddress("1.2.3.4");
+apiclient.setRemoteIPAddress("1.2.3.4:80");
 
 // perform login (+create a api session)
 const r = await apiclient.login();
