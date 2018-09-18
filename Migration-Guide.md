@@ -8,7 +8,7 @@
 var apiconnector = require('@hexonet/ispapi-apiconnector');
 var apiclient = new apiconnector.Client();
 ```
-to
+change it to
 
 ```javascript
 const apiclient = new require('@hexonet/ispapi-apiconnector').APIClient();
@@ -31,7 +31,7 @@ apiclient.login(socketparameters, function(r, socketcfg) {
 });
 ```
 
-to
+change it to
 
 ```javascript
 // replacement for the entity property
@@ -42,8 +42,6 @@ apiclient.useLIVESystem();
 
 //replacement for the login and pw properties
 apiclient.setCredentials("test.user", "test.passw0rd");
-//when using a role user (directly available under user `uid`)
-apiclient.setRoleCredentials("<uid>", "<role user id>", "<role user password>")
 
 // replacement for the user property
 // apiclient.setUserView("subuser_uid");
@@ -56,15 +54,51 @@ const r = await apiclient.login();
 // your logic
 ```
 
-##### login using 2FA
+You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
+
+##### login using a role user
 ```javascript
-// perform the above but consider given OTP code
-// use this in case you have 2FA activated
-const r = await apiclient.login("<otp code>");
-// your logic here
+const socketparameters = {
+  // ...
+  login: "test.user!testrole", // your user id and role user id separated by `!`
+  pw: "test.passw0rd", // password set for the role user
+  // ...
+};
+
+apiclient.login(socketparameters, function(r, socketcfg) {
+  // your logic
+});
 ```
 
-You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
+change it to
+
+```javascript
+// when using a role user (directly available under user `uid`)
+// apiclient.setRoleCredentials("<uid>", "<role user id>", "<role user password>")
+
+// in case of the above example
+apiclient.setRoleCredentials("test.user", "testrole", "test.passw0rd")
+```
+
+##### login using 2FA
+```javascript
+const socketparameters = {
+  // ...
+  otp: "12345678", // your 2FA / otp code
+  // ...
+};
+
+apiclient.login(socketparameters, function(r, socketcfg) {
+  // your logic
+});
+```
+
+change it to
+
+```javascript
+const r = await apiclient.login("12345678");
+// your logic here
+```
 
 ##### specifying another API URL endpoint
 
