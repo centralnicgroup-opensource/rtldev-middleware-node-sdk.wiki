@@ -53,6 +53,10 @@ apiclient.setRoleCredentials("<uid>", "<role user id>", "<role user password>")
 
 // perform login (+create a api session)
 const r = await apiclient.login();
+```
+
+##### login using 2FA
+```javascript
 // perform the above but consider given OTP code
 // use this in case you have 2FA activated
 const r = await apiclient.login("<otp code>");
