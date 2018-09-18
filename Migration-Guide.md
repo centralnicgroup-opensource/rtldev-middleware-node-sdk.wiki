@@ -219,6 +219,44 @@ const r = await apiclient.request({
 });
 // your logic here
 ```
+#### request with activated 2FA
+```javascript
+var socketparameters =  {
+    params: {
+      // ...
+      otp: '12345678' // your 2FA / opt code here
+    }
+  };
+ 
+var callbackSuccess = function(r) {
+    // your logic
+};
+var callbackError = function(r) {
+    // your logic
+};
+ 
+apiclient.request({
+  COMMAND: "StatusAccount"
+}, socketparameters, cb, cb);
+```
+
+change it to
+
+```javascript
+// covering the previous example code
+// read the session-based section for details about
+// all socket parameter replacements
+// ...
+
+// set the otp code. this has to be done for EVERY request
+// therefore we suggest to switch to session-based API communication
+// if you are using 2FA or if you plan to use it
+apiclient.setOTP("12345678")
+const r = await apiclient.request({
+  COMMAND: "StatusAccount"
+});
+// your logic here
+```
 
 #### request w/ specific response type
 ```javascript
