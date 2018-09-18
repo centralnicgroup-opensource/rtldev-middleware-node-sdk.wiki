@@ -282,12 +282,12 @@ console.dir(r.getListHash()); // for list format
 We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code.
 
 ##### Replaced Methods
-* Client.command_encode -> encodeData @ APIClient
+* Client.command_encode -> encodeData @ APIClient // now private!
 * Response.parse -> ResponseParser.parse
 * Response.serialize -> ResponseParser.serialize
-* Response.getTemplates -> getTemplates @ ResponseTemplateManager.getInstance()
-* Response.getTemplate ->  getTemplate @ ResponseTemplateManager.getInstance() 
-* Response.isTemplateMatch -> matchHash @ ResponseTemplateManager.getInstance(); see also `matchPlain` method for comparing a plain response with an response template.
+* Response.getTemplates() ->  ResponseTemplateManager.getInstance().getTemplates()
+* Response.getTemplate(tplid) ->  ResponseTemplateManager.getInstance().getTemplate(tplid) 
+* Response.isTemplateMatch(...) -> ResponseTemplateManager.getInstance().matchHash(...); see also `matchPlain` method for comparing a plain response with an response template.
 
 ##### Renamed Methods
 * nextpage() @ Response -> nextPage() @ Response
@@ -304,7 +304,6 @@ We do not provide a migration guide for the following methods as they were thoug
 * current() @ Response -> currentPage() @ Response
 * hasNext() @ Response -> hasNextPage() @ Response
 * hasPrevious() @ Response -> hasPreviousPage() @ Response
-* getColumnIndex(key, idx) @ Response -> getColumn(key).getDataByIndex(idx) @ Response
 
 ### Replaced Modules
 
