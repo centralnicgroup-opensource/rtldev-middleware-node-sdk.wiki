@@ -43,7 +43,7 @@ apiclient.useLIVESystem();
 //replacement for the login and pw properties
 apiclient.setCredentials("test.user", "test.passw0rd");
 //when using a role user (directly available under user `uid`)
-apiclient.setRoleCredentials("<uid>", "<role user password>", "<role user id>")
+apiclient.setRoleCredentials("<uid>", "<role user id>", "<role user password>")
 
 // replacement for the user property
 // apiclient.setUserView("subuser_uid");
