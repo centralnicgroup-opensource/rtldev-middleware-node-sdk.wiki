@@ -109,7 +109,7 @@ apiclient.login(socketparameters, function(r, socketcfg) {
 }, "https://anotherapi.com/mypath");
 ```
 
-to
+change it to
 
 ```
 // check definition of `socketparameters` in previous example
@@ -131,7 +131,7 @@ apiclient.login(socketparameters, function(r, socketcfg) {
 });
 ```
 
-to
+change it to
 
 ```javascript
 // check replacements for `socketparameters` in previous examples
@@ -155,7 +155,7 @@ apiclient.request({
 }, socketcfg, callbackSuccess, callbackError);
 ```
 
-to
+change it to
 
 ```javascript
 const r = apiclient.request({
@@ -174,7 +174,7 @@ apiclient.logout(socketcfg, function(r) {
 });
 ```
 
-to
+change it to
 
 ```javascript
 const r = await apiclient.logout();
@@ -205,7 +205,7 @@ apiclient.request({
 }, socketparameters, cb, cb);
 ```
 
-to
+change it to
 
 ```javascript
 // covering the previous example code
@@ -264,6 +264,8 @@ apiclient.request(command, socketcfg, callbackSuccess, callbackError, "list");
 apiclient.request(command, socketcfg, callbackSuccess, callbackError, "hash");
 ```
 
+change it to
+
 ```javascript
 const r = await apiclient.request(command);
 console.dir(r.getPlain()); // for plain API response
@@ -272,7 +274,7 @@ console.dir(r.getListHash()); // for list format
 ```
 #### Replaced / Renamed Methods
 
-We do not provide a migration guide for this as the old method was thought for internal use only or just because the method has just to be renamed in source code:
+We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code:
 * Client.command_encode -> encodeData @ APIClient
 * Response.parse -> ResponseParser.parse
 * Response.serialize -> ResponseParser.serialize
