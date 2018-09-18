@@ -183,6 +183,7 @@ const r = await apiclient.logout();
 
 #### API Communication (sessionless)
 
+##### simple request
 ```javascript
 var socketparameters =  {
     params: {
@@ -219,7 +220,8 @@ const r = await apiclient.request({
 });
 // your logic here
 ```
-#### request with activated 2FA
+
+##### request with activated 2FA
 ```javascript
 var socketparameters =  {
     params: {
@@ -258,7 +260,9 @@ const r = await apiclient.request({
 // your logic here
 ```
 
-#### request w/ specific response type
+#### Further Request specifics
+
+##### request w/ specific response type
 ```javascript
 apiclient.request(command, socketcfg, callbackSuccess, callbackError, "list");
 apiclient.request(command, socketcfg, callbackSuccess, callbackError, "hash");
@@ -272,29 +276,35 @@ console.dir(r.getPlain()); // for plain API response
 console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
+
 #### Replaced / Renamed Methods
 
-We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code:
+We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code.
+
+##### Replaced Methods
 * Client.command_encode -> encodeData @ APIClient
 * Response.parse -> ResponseParser.parse
 * Response.serialize -> ResponseParser.serialize
 * Response.getTemplates -> getTemplates @ ResponseTemplateManager.getInstance()
 * Response.getTemplate ->  getTemplate @ ResponseTemplateManager.getInstance() 
 * Response.isTemplateMatch -> matchHash @ ResponseTemplateManager.getInstance(); see also `matchPlain` method for comparing a plain response with an response template.
-* nextpage @ Response -> nextPage @ Response
-* previouspage @ Response -> previousPage @ Response
-* hasNext @ Response -> hasNextPage @ Response
-* hasPrevious @ Response -> hasPreviousPage @ Response
-* current @ Response -> currentPage @ Response
-* getColumn @ Response -> getColumnSet().getColumn @ Response
-* getColumnIndex @ Response -> getColumnSet().getColumn(key).getDataByIndex @ Response
-* as_string @ Response -> getPlain @ Response
-* as_hash @ Response -> getHash @ Response
-* as_list @ Response -> getListHash @ Response
-* is_success @ Response -> isSuccess @ Response
-* is_tmp_error @ Response -> isTmpError @ Response
-* is_error @ Response -> isError @ Response
-* columns @ Response -> getColumnSet().getColumnKeys @ Response; note we do no longer filter for pagerRegexp!
+
+##### Renamed Methods
+* nextpage() @ Response -> nextPage() @ Response
+* previouspage() @ Response -> previousPage() @ Response
+* as_string() @ Response -> getPlain() @ Response
+* as_hash() @ Response -> getHash() @ Response
+* as_list() @ Response -> getListHash @ Response
+* is_success() @ Response -> isSuccess() @ Response
+* is_tmp_error() @ Response -> isTmpError() @ Response
+* is_error() @ Response -> isError() @ Response
+* columns() @ Response -> getColumnKeys() @ Response; note we do no longer filter for pagerRegexp!
+
+##### To be reviewed
+* current() @ Response -> currentPage() @ Response
+* hasNext() @ Response -> hasNextPage() @ Response
+* hasPrevious() @ Response -> hasPreviousPage() @ Response
+* getColumnIndex(key, idx) @ Response -> getColumn(key).getDataByIndex(idx) @ Response
 
 ### Replaced Modules
 
@@ -310,7 +320,7 @@ var tpl404 = defaultresponses["404"];
 //or any other template than 404
 ```
 
-to
+change it to
 
 ```javascript
 //singleton class
@@ -337,4 +347,4 @@ We removed the below methods as they are superfluous when using the new release:
 ### Removed Modules
 
 * We no longer inherit from EventEmitter anywhere!
-* Request Module (now covered by module `APIClient`, in favor of [`request`](https://www.npmjs.com/package/request))
+* Request Module (now covered by module `APIClient`, in favor of npm package [`request`](https://www.npmjs.com/package/request))
