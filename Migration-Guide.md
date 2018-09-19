@@ -357,6 +357,8 @@ export class CustomAPIClient extends APIClient {
 }
 ```
 
+If you want to have the request method to return anything else than an Instance of class Response - this is also possible, but it has to be a class instance that is at least based on class Response!
+
 ### Renamed Modules
 
 * `Client` module is now named `APIClient`.
