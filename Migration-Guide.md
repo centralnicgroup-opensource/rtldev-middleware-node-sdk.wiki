@@ -56,6 +56,38 @@ const r = await apiclient.login();
 
 You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
 
+##### keep APIClient's session configuration in nodejs session
+
+In a nodejs app you have to be able to rebuild the APIClient's session configuration out of last status.
+Up to now you could have done something like this after successful login
+
+```javascript
+//callback method of login method provides socketcfg
+req.session.socketcfg = socketcfg;
+```
+
+that could be reused later on by
+
+```javascript
+const apiclient = new apiconnector.Client();
+apiclient.request(command, req.session.socketcfg, cbSuccess, cbError, type);
+
+```
+
+This can now be done by
+
+```javascript
+req.session.socketcfg = apiclient.getSessionConfig();
+```
+and later reusing it by
+
+```javascript
+const apiclient = new apiconnector.Client();
+apiclient.setSessionConfig(req.session.socketcfg);
+const r = await apiclient.request(command);
+const typedresponse = (type === "list") ? r.getListHash() : r.getHash();
+```
+
 ##### login using a role user
 ```javascript
 const socketparameters = {
@@ -112,7 +144,7 @@ apiclient.login(socketparameters, function(r, socketcfg) {
 
 change it to
 
-```
+```javascript
 // check definition of `socketparameters` in previous example
 apiclient.setURL("https://anotherapi.com/mypath");
 const r = await apiclient.login();// or .request(...)
@@ -278,11 +310,11 @@ console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
 
-#### Replaced / Renamed Methods
+### Replaced / Renamed Methods
 
 We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code.
 
-##### Replaced Methods
+#### Replaced Methods
 * Client.command_encode -> encodeData @ APIClient // now private!
 * Response.parse -> ResponseParser.parse // internal use only
 * Response.serialize -> ResponseParser.serialize // internal use only
@@ -304,7 +336,7 @@ We do not provide a migration guide for the following methods as they were thoug
 * is_success() @ Response -> isSuccess() @ Response
 * is_tmp_error() @ Response -> isTmpError() @ Response
 * is_error() @ Response -> isError() @ Response
-* columns() @ Response -> getColumnKeys() @ Response; note we do no longer filter for pagerRegexp!
+* columns() @ Response -> getColumnKeys() @ Response // NOTE: we do no longer filter for pagerRegexp!
 
 ### Replaced Modules
 
@@ -369,3 +401,4 @@ If this is what you need, you need also to override ALL other methods of the bas
 
 * We no longer inherit from EventEmitter anywhere!
 * Request Module (now covered by module `APIClient`, in favor of npm package [`request`](https://www.npmjs.com/package/request))
+
