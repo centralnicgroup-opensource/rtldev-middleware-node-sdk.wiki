@@ -290,8 +290,13 @@ We do not provide a migration guide for the following methods as they were thoug
 * Response.isTemplateMatch(...) -> ResponseTemplateManager.getInstance().matchHash(...); see also `matchPlain` method for comparing a plain response with an response template.
 
 ##### Renamed Methods
-* nextpage() @ Response -> nextPage() @ Response
-* previouspage() @ Response -> previousPage() @ Response
+* current() @ Response -> getCurrentRecord() @ Response
+* hasNext() @ Response -> hasNextPage() @ Response
+* hasPrevious() @ Response -> hasPreviousPage() @ Response
+* next() @ Response -> getNextRecord() @ Response
+* nextpage() @ Response -> getNextPageNumber() @ Response
+* previous() @ Response -> getPreviousRecord() @ Response
+* previouspage() @ Response -> getPreviousPageNumber() @ Response
 * as_string() @ Response -> getPlain() @ Response
 * as_hash() @ Response -> getHash() @ Response
 * as_list() @ Response -> getListHash @ Response
@@ -299,11 +304,6 @@ We do not provide a migration guide for the following methods as they were thoug
 * is_tmp_error() @ Response -> isTmpError() @ Response
 * is_error() @ Response -> isError() @ Response
 * columns() @ Response -> getColumnKeys() @ Response; note we do no longer filter for pagerRegexp!
-
-##### To be reviewed
-* current() @ Response -> currentPage() @ Response
-* hasNext() @ Response -> hasNextPage() @ Response
-* hasPrevious() @ Response -> hasPreviousPage() @ Response
 
 ### Replaced Modules
 
