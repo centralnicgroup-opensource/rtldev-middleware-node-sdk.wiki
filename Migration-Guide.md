@@ -283,11 +283,11 @@ We do not provide a migration guide for the following methods as they were thoug
 
 ##### Replaced Methods
 * Client.command_encode -> encodeData @ APIClient // now private!
-* Response.parse -> ResponseParser.parse
-* Response.serialize -> ResponseParser.serialize
+* Response.parse -> ResponseParser.parse // internal use only
+* Response.serialize -> ResponseParser.serialize // internal use only
 * Response.getTemplates() ->  ResponseTemplateManager.getInstance().getTemplates()
 * Response.getTemplate(tplid) ->  ResponseTemplateManager.getInstance().getTemplate(tplid) 
-* Response.isTemplateMatch(...) -> ResponseTemplateManager.getInstance().matchHash(...); see also `matchPlain` method for comparing a plain response with an response template.
+* Response.isTemplateMatch(tpl, tplid) -> ResponseTemplateManager.getInstance().matchHash(tpl, tplid); see also `matchPlain` method for comparing a plain response with an response template.
 
 ##### Renamed Methods
 * current() @ Response -> getCurrentRecord() @ Response
@@ -334,10 +334,28 @@ We removed the below methods as they are superfluous when using the new release:
 * Client.getDefaultOptions (in favor of [`request`](https://www.npmjs.com/package/request))
 * Client.prototype.createConnection (in favor of [`request`](https://www.npmjs.com/package/request))
 * Response.pagerRegexp (we no longer filter for it)
-* Response.prototype.useColumns (we no longer filter for it)
-* Response.prototype.get (consider .getHash() for a rewrite)
-* Response.prototype.properties (consider .getHash() for a rewrite)
-* Response.prototype.applyCustomChanges (please inherit from our Response class or build a wrapper class instead)
+* useColumns @ Response (we no longer filter for it)
+* get @ Response (consider .getHash() for a rewrite)
+* properties @ Response (consider .getHash() for a rewrite)
+* applyCustomChanges @ Response (follow the following guide to cover this through a wrapper class)
+
+As the intention of applyCustomChanges was to provide a simple way to manipulate the Response in a custom way, we have to wrap the request method accordingly.
+NOTE: This method was also thought for internal use only, let us know if migrating your specific case does not work with the snippet below.
+
+```javascript
+import { APIClient } from "@hexonet/apiconnector"
+import { Response } from "@hexonet/apiconnector"
+
+export class CustomAPIClient extends APIClient {
+    public async request(cmd: any): Promise<Response> {
+        const r = await super.request(cmd)
+        let manipulatedplain = r.getPlain()
+        manipulatedplain = manipulatedplain.replace(/(\r\n)+EOF\r\n$/, "\r\nEOF\r\n")
+        // or change it however you want
+        return new Response(manipulatedplain);
+    }
+}
+```
 
 ### Renamed Modules
 
