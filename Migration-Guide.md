@@ -56,10 +56,9 @@ const r = await apiclient.login();
 
 You don't have to care any longer about reusing the returned `socketcfg` as this is now completely encapsulated and considered in the `APIClient` module itself.
 
-##### keep APIClient's session configuration in nodejs session
+##### Reusing existing Session
 
-In a nodejs app you have to be able to rebuild the APIClient's session configuration out of last status.
-Up to now you could have done something like this after successful login
+In a nodejs app you have to be able to reuse APIClient's session after login to not have to login again on next request. Up to now you could have done something like this
 
 ```javascript
 //callback method of login method provides socketcfg
