@@ -401,3 +401,8 @@ If this is what you need, you need also to override ALL other methods of the bas
 * We no longer inherit from EventEmitter anywhere!
 * Request Module (now covered by module `APIClient`, in favor of npm package [`request`](https://www.npmjs.com/package/request))
 
+### FAQ
+
+#### Is it necessary to use async/await
+
+No. If you do not want to use this, you have to deal with Promises accordingly.
