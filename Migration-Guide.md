@@ -78,6 +78,7 @@ change it to
 
 // in case of the above example
 apiclient.setRoleCredentials("test.user", "testrole", "test.passw0rd")
+const r = await apiclient.login();
 ```
 
 ##### login using 2FA
