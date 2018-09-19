@@ -38,7 +38,7 @@ change it to
 // for "1234"/OTE system
 apiclient.useOTESystem();
 // for "54cd"/LIVE system - BY DEFAULT ACTIVE!!!
-apiclient.useLIVESystem();
+// apiclient.useLIVESystem();
 
 //replacement for the login and pw properties
 apiclient.setCredentials("test.user", "test.passw0rd");
