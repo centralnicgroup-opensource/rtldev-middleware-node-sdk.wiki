@@ -76,13 +76,13 @@ apiclient.request(command, req.session.socketcfg, cbSuccess, cbError, type);
 This can now be done by
 
 ```javascript
-req.session.socketcfg = apiclient.getSessionConfig();
+apiclient.saveSession(req.session);
 ```
 and later reusing it by
 
 ```javascript
 const apiclient = new apiconnector.Client();
-apiclient.setSessionConfig(req.session.socketcfg);
+apiclient.reuseSession(req.session);
 const r = await apiclient.request(command);
 const typedresponse = (type === "list") ? r.getListHash() : r.getHash();
 ```
