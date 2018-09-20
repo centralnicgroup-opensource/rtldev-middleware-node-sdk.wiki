@@ -309,6 +309,25 @@ console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
 
+### Incompatibility Notice
+
+Methods `login`, `logout` and `request` are no longer resulting in a specific response format.
+The whole Response Class Instance is forwarded as result.
+So, to make your code compatible, consider this:
+
+```javascript
+const response = await apiclient.request(command);
+const r = response.getHash(); // or response.getListHash()
+console.log(r.CODE);
+```
+
+Even though is rewrite makes things easier, you could think about simply using methods of the response object istself e.g.
+
+```javascript
+const response = await apiclient.request(command);
+console.log(r.getCode());
+```
+
 ### Renamed Modules
 
 * `Client` module is now named `APIClient`.
