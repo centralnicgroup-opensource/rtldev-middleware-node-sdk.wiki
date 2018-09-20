@@ -389,10 +389,10 @@ We removed the below methods as they are superfluous when using the new release:
 * Client.getDefaultOptions (in favor of [`request`](https://www.npmjs.com/package/request))
 * Client.prototype.createConnection (in favor of [`request`](https://www.npmjs.com/package/request))
 * Response.pagerRegexp (we no longer filter for it)
-* useColumns @ Response (we no longer filter for it)
-* get @ Response (consider .getHash() for a rewrite)
-* properties @ Response (consider .getHash() for a rewrite)
-* applyCustomChanges @ Response (follow the following guide to cover this through a wrapper class)
+* Response.prototype.useColumns (we no longer filter for it)
+* Response.prototype.get (consider .getHash() for a rewrite)
+* Response.prototype.properties (consider .getHash() for a rewrite)
+* Response.prototype.applyCustomChanges (follow the following guide to cover this through a wrapper class)
 
 As the intention of applyCustomChanges was to provide a simple way to manipulate the Response in a custom way, we have to wrap the request method accordingly.
 NOTE: This method was also thought for internal use only, let us know if migrating your specific case does not work with the snippet below.
@@ -413,7 +413,7 @@ export class CustomAPIClient extends APIClient {
 ```
 
 If you want to have the request method to return anything else than an Instance of class Response - this is also possible, but it has to be an instance of a class inheriting from class Response!
-If this is what you need, you need also to override ALL other methods of the base class using the request method accordingly.
+If this is what you need, you need also to override ALL other methods of the base class accordingly that are using the request method.
 
 ### FAQ
 
