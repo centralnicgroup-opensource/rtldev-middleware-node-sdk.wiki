@@ -314,7 +314,7 @@ console.dir(r.getListHash()); // for list format
 We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code.
 
 #### Replaced Methods
-* Client.command_encode -> encodeData @ APIClient // now private!
+* Client.command_encode -> getPOSTData @ APIClient // now private!
 * Response.parse -> ResponseParser.parse // internal use only
 * Response.serialize -> ResponseParser.serialize // internal use only
 * Response.getTemplates() ->  ResponseTemplateManager.getInstance().getTemplates()
