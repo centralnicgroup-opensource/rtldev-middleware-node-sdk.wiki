@@ -321,7 +321,7 @@ const r = response.getHash(); // or response.getListHash()
 console.log(r.CODE);
 ```
 
-Even though is rewrite makes things easier, you could think about simply using methods of the response object istself e.g.
+Even though that this would make things easier when migrating, you could think about rewriting your code in direction of  using methods of the response object directly e.g.
 
 ```javascript
 const response = await apiclient.request(command);
