@@ -403,6 +403,11 @@ If this is what you need, you need also to override ALL other methods of the bas
 
 ### FAQ
 
-#### Is it necessary to use async/await
+#### Is it necessary to use async/await?
 
 No. If you do not want to use this, you have to deal with Promises accordingly.
+
+#### Is it possible to use method chaining?
+
+Yes. Check the typedoc docs (`npm run documentation`) in folder `/docs/typedoc` to see what is getting returned.
+Or simply have an eye on the inline comments in source code.
