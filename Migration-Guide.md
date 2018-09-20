@@ -319,7 +319,7 @@ We do not provide a migration guide for the following methods as they were thoug
 * Response.serialize -> ResponseParser.serialize // internal use only
 * Response.getTemplates() ->  ResponseTemplateManager.getInstance().getTemplates()
 * Response.getTemplate(tplid) ->  ResponseTemplateManager.getInstance().getTemplate(tplid) 
-* Response.isTemplateMatch(tpl, tplid) -> ResponseTemplateManager.getInstance().matchHash(tpl, tplid); see also `matchPlain` method for comparing a plain response with an response template.
+* Response.isTemplateMatch(tpl, tplid) -> ResponseTemplateManager.getInstance().isTemplateMatchHash(tpl, tplid); see also `isTemplateMatchPlain` method for comparing a plain response with an response template.
 
 ##### Renamed Methods
 * current() @ Response -> getCurrentRecord() @ Response
