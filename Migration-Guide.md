@@ -309,33 +309,14 @@ console.dir(r.getHash());  // for hash format
 console.dir(r.getListHash()); // for list format
 ```
 
-### Replaced / Renamed Methods
+### Renamed Modules
 
-We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code.
+* `Client` module is now named `APIClient`.
 
-#### Replaced Methods
-* Client.command_encode -> getPOSTData @ APIClient // now private!
-* Response.parse -> ResponseParser.parse // internal use only
-* Response.serialize -> ResponseParser.serialize // internal use only
-* Response.getTemplates() ->  ResponseTemplateManager.getInstance().getTemplates()
-* Response.getTemplate(tplid) ->  ResponseTemplateManager.getInstance().getTemplate(tplid) 
-* Response.isTemplateMatch(tpl, tplid) -> ResponseTemplateManager.getInstance().isTemplateMatchHash(tpl, tplid); see also `isTemplateMatchPlain` method for comparing a plain response with an response template.
+### Removed Modules
 
-##### Renamed Methods
-* current() @ Response -> getCurrentRecord() @ Response
-* hasNext() @ Response -> hasNextPage() @ Response
-* hasPrevious() @ Response -> hasPreviousPage() @ Response
-* next() @ Response -> getNextRecord() @ Response
-* nextpage() @ Response -> getNextPageNumber() @ Response
-* previous() @ Response -> getPreviousRecord() @ Response
-* previouspage() @ Response -> getPreviousPageNumber() @ Response
-* as_string() @ Response -> getPlain() @ Response
-* as_hash() @ Response -> getHash() @ Response
-* as_list() @ Response -> getListHash @ Response
-* is_success() @ Response -> isSuccess() @ Response
-* is_tmp_error() @ Response -> isTmpError() @ Response
-* is_error() @ Response -> isError() @ Response
-* columns() @ Response -> getColumnKeys() @ Response // NOTE: we do no longer filter for pagerRegexp!
+* We no longer inherit from EventEmitter anywhere!
+* Request Module (now covered by module `APIClient`, in favor of npm package [`request`](https://www.npmjs.com/package/request))
 
 ### Replaced Modules
 
@@ -358,6 +339,48 @@ change it to
 const rtm = require("@hexonet/ispapi-apiconnector").ResponseTemplateManager.getInstance();
 const tpl404 = rtm.getTemplate("404").getPlain();
 ```
+
+### Moved / Renamed Methods
+
+We do not provide a migration guide for the following methods as they were thought for internal use or simply because the method has just to be renamed in source code.
+
+#### Moved Methods in Class Response
+* parse(plain) -> ResponseParser.parse(plain) // internal use only
+* serialize(hash) -> ResponseParser.serialize(hash) // internal use only
+* getTemplates() ->  ResponseTemplateManager.getInstance().getTemplates()
+* getTemplate(tplid) ->  ResponseTemplateManager.getInstance().getTemplate(tplid) 
+* isTemplateMatch(tpl, tplid) -> ResponseTemplateManager.getInstance().isTemplateMatchHash(tpl, tplid); see also `isTemplateMatchPlain` method for comparing a plain response with an response template.
+
+#### Renamed Methods in Class APIClient
+* command_encode -> getPOSTData // now private!
+
+##### Renamed Methods in Class Response
+* as_string() -> getPlain()
+* as_hash() -> getHash()
+* as_list() -> getListHash
+* code() -> getCode()
+* description() -> getDescription()
+* columns() -> getColumnKeys() // NOTE: no longer filtered!
+* count() -> getRecordsCount()
+* current() -> getCurrentRecord()
+* first() -> getFirstRecordIndex()
+* hasNext() -> hasNextPage()
+* hasPrevious() -> hasPreviousPage()
+* is_success() -> isSuccess()
+* is_tmp_error() -> isTmpError()
+* is_error() -> isError()
+* last() -> getLastRecordIndex()
+* limit() -> getRecordsLimitation()
+* next() -> getNextRecord()
+* nextpage() -> getNextPageNumber()
+* page() -> getCurrentPageNumber()
+* pages() -> getNumberOfPages()
+* previous() -> getPreviousRecord()
+* prevpage() -> getPreviousPageNumber()
+* queuetime() -> getQueuetime()
+* rewind() -> rewindRecordList()
+* runtime() -> getRuntime()
+* total() -> getRecordsTotalCount()
 
 ### Removed Methods / Attributes
 
@@ -391,15 +414,6 @@ export class CustomAPIClient extends APIClient {
 
 If you want to have the request method to return anything else than an Instance of class Response - this is also possible, but it has to be an instance of a class inheriting from class Response!
 If this is what you need, you need also to override ALL other methods of the base class using the request method accordingly.
-
-### Renamed Modules
-
-* `Client` module is now named `APIClient`.
-
-### Removed Modules
-
-* We no longer inherit from EventEmitter anywhere!
-* Request Module (now covered by module `APIClient`, in favor of npm package [`request`](https://www.npmjs.com/package/request))
 
 ### FAQ
 
