@@ -3,7 +3,7 @@
 ## nodejs SDK
 * [Development Guide](https://github.com/hexonet/node-sdk/wiki/Development-Guide)
 * [Usage Guide](https://github.com/hexonet/node-sdk/blob/master/README.md)
-* [SDK Documentation](http://rawgit.com/hexonet/node-sdk/master/docs/index.html)
+* [SDK Documentation](http://rawgit.com/hexonet/node-sdk/master/docs/typedoc/index.html)
 * [HEXONET API Documentation](https://github.com/hexonet/hexonet-api-documentation/tree/master/API)
 * [Release Notes](https://github.com/hexonet/node-sdk/wiki/Release-Notes)
 * [Migration Guide](https://github.com/hexonet/node-sdk/wiki/Migration-Guide)
