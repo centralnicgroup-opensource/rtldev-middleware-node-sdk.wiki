@@ -11,7 +11,8 @@ var apiclient = new apiconnector.Client();
 change it to
 
 ```javascript
-const apiclient = new require('@hexonet/ispapi-apiconnector').APIClient();
+const apiconnector = require('@hexonet/ispapi-apiconnector');
+const apiclient = new apiconnector.APIClient();
 ```
 
 #### API Communication (session-based)
