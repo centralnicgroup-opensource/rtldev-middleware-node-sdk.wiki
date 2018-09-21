@@ -1,4 +1,4 @@
-## 4.4.0 to 5.0.0 (coming soon!)
+## 4.4.0 to 5.0.0
 
 ### Client Module
 
