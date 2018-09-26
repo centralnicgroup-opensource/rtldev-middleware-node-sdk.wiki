@@ -11,7 +11,7 @@ If you prefer any other IDE / Editor, it is fine.
 * fork our project and create a new branch.
 * clone it and check this branch out
 * apply your desired changes / extensions
-* commit and push it to remote
+* commit and push it to remote. Please follow [these format rules](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines).
 * open a pull request (PR) - Keep `WIP` in front of the subject until your PR is complete
 
 **We care then about the rest** - no need to worry about things like building current release and versioning. 
