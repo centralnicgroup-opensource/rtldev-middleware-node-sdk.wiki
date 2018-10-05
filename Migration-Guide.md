@@ -190,7 +190,7 @@ apiclient.request({
 change it to
 
 ```javascript
-const r = apiclient.request({
+const r = await apiclient.request({
     COMMAND: "StatusUser"
 })
 // your logic here. success case and error case logic covered
