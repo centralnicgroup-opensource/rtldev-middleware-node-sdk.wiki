@@ -1,4 +1,4 @@
-The SDK's wiki and [README](https://github.com/hexonet/node-sdk/#readme) document contains a
+The SDK's wiki and [README](https://github.com/hexonet/node-sdk/#readme) document contain a
 lot of information, please take your time and read these instructions carefully.
 
 We provide [detailed changes for each release](https://github.com/hexonet/node-sdk/releases).
