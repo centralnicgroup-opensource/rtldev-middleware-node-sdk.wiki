@@ -8,7 +8,7 @@ We suggest to use [Visual Studio Code](https://code.visualstudio.com/) with inst
 If you prefer any other IDE / Editor, it is fine.
 
 ## Pull Request (PR) Procedure
-* fork our project and create a new branch. Forking is only required for external developers.
+* fork our project and create a new branch. forking is only required for external developers.
 * clone it and check this branch out
 * apply your desired changes / extensions
 * commit and push it to remote. Please follow [these format rules](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines).
