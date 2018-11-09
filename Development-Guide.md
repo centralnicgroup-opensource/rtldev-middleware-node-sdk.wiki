@@ -16,7 +16,7 @@ This can be achieved by prefixing your PR title with `WIP`.
 * clone it and check this branch out
 * apply your desired changes / extensions
 * commit and push it to remote. Please follow [these format rules](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines).  We suggest to use [commitizen](https://github.com/commitizen/cz-cli/blob/master/README.md).
-* open a pull request (PR)
+* open a pull request (PR) - check results of Travis CI. There are possibly Code issues you can correct.
 
 **We care then about the rest** - no need to worry about things like building current release and versioning. 
 
