@@ -27,7 +27,7 @@ TIA for your PR and thus for your support of this project. As we have further SD
 
 ## Versioning
 
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/hexonet/go-sdk/tags). New version numbers will be set automatically through npm module `semantic-release` which is part of our CI/CD.
+We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/hexonet/node-sdk/tags). New version numbers will be set automatically through npm module `semantic-release` which is part of our CI/CD.
 
 ## Releasing
 
