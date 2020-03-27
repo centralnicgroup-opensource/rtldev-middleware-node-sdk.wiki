@@ -1,4 +1,4 @@
-[![HEXONET](https://hexonet.support/file.php/2238DCRNHQXJTTDTMZP0/5a79e2d39d3a9_hexonet.png)](https://www.hexonet.net)
+[![HEXONET](https://hexonet.support/assets/img/logo_hexonet.png)](https://www.hexonet.net)
 
 ## nodejs SDK
 * [Development Guide](https://github.com/hexonet/node-sdk/wiki/Development-Guide)
